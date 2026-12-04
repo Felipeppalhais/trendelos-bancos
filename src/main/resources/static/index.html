@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bem-vindo à Academia Trendelos</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        html, body { min-height: 100%; }
+
+        body.welcome-active {
+            display: block;
+            margin: 0;
+            overflow: hidden;
+            background:
+                linear-gradient(rgba(2, 8, 23, 0.74), rgba(2, 8, 23, 0.88)),
+                url('fundoinicial.jpg') center/cover fixed;
+        }
+
+        .welcome-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: grid;
+            place-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            padding: 20px;
+            background:
+                radial-gradient(circle at 50% 42%, rgba(37, 99, 235, 0.28), transparent 28%),
+                linear-gradient(135deg, rgba(2, 8, 23, 0.70), rgba(15, 23, 42, 0.92));
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        .welcome-screen.is-opening {
+            opacity: 0;
+            transform: scale(1.04);
+        }
+
+        .welcome-glow {
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            background: rgba(37, 99, 235, 0.18);
+            filter: blur(70px);
+            pointer-events: none;
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 1;
+            width: min(520px, calc(100% - 24px));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 46px 34px;
+            border: 1px solid rgba(125, 211, 252, 0.24);
+            border-radius: 28px;
+            background: rgba(15, 23, 42, 0.82);
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.48);
+            backdrop-filter: blur(12px);
+        }
+
+        .welcome-mark {
+            width: 82px;
+            height: 82px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 18px;
+            border: 1px solid rgba(191, 219, 254, 0.38);
+            border-radius: 22px;
+            background: linear-gradient(135deg, #1d4ed8, #38bdf8);
+            color: #ffffff;
+            font-size: 3.2rem;
+            font-weight: 900;
+            box-shadow: 0 18px 36px rgba(37, 99, 235, 0.38);
+        }
+
+        .welcome-eyebrow {
+            margin: 0 0 8px;
+            color: #93c5fd;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+
+        #welcome-title {
+            margin: 0;
+            color: #ffffff;
+            font-size: clamp(3rem, 10vw, 5.5rem);
+            line-height: 1;
+        }
+
+        .welcome-message {
+            margin: 18px 0 28px;
+            color: #dbeafe;
+            font-size: 1.05rem;
+        }
+
+        .welcome-button {
+            min-width: 230px;
+            min-height: 56px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            border: 1px solid rgba(191, 219, 254, 0.32);
+            border-radius: 999px;
+            background: linear-gradient(135deg, #2563eb, #38bdf8);
+            color: #ffffff;
+            font: inherit;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 14px 32px rgba(37, 99, 235, 0.34);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .welcome-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 38px rgba(37, 99, 235, 0.44);
+        }
+
+        @media (max-width: 520px) {
+            .welcome-content { padding: 38px 18px; }
+            .welcome-mark { width: 68px; height: 68px; font-size: 2.7rem; }
+            .welcome-button { width: 100%; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .welcome-screen { transition: none; }
+        }
+    </style>
+</head>
+<body class="welcome-active">
+    <div class="welcome-screen" id="welcome-screen" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+        <div class="welcome-glow" aria-hidden="true"></div>
+        <div class="welcome-content">
+            <div class="welcome-mark" aria-hidden="true">T</div>
+            <p class="welcome-eyebrow">Academia</p>
+            <h1 id="welcome-title">Trendelos</h1>
+            <p class="welcome-message">Bem-vindo à sua melhor versão.</p>
+            <button type="button" class="welcome-button" id="enter-site" data-target="telainicial.html">
+                <span>Entrar no site</span>
+                <span aria-hidden="true">→</span>
+            </button>
+        </div>
+    </div>
+
+    <script src="page-transitions.js"></script>
+    <script>
+        const enterButton = document.getElementById('enter-site');
+        enterButton?.addEventListener('click', () => {
+            if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+            window.location.replace(enterButton.dataset.target || 'telainicial.html');
+        });
+    </script>
+</body>
+</html>

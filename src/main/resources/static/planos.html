@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trendelos | Planos e pagamento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="planos-page">
+  <header class="topbar">
+    <div class="container nav">
+      <a href="#" class="back-button" aria-label="Voltar para a página anterior" onclick="if (window.history.length > 1) { window.history.back(); } else { window.location.href='telainicial.html'; } return false;">←</a>
+      <div class="logo">
+        <img src="logo/Logo.jpg.jpeg" alt="Trendelos" class="brand-logo" />
+        <span>Trendelos</span>
+      </div>
+      <div class="nav-actions">
+        <a href="telainicial.html" class="banner-button home-button">Home</a>
+        <a href="planos.html" class="banner-button" aria-current="page">Planos</a>
+        <a href="unidades.html" class="banner-button">Unidades</a>
+        <a href="videos.html" class="banner-button">Vídeos</a>
+        <a href="loja.html" class="banner-button loja-button">Loja</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <section id="telaPlanos">
+        <div class="section-head">
+          <span class="plans-kicker">Planos Trendelos</span>
+          <h2>Escolha o plano ideal para você</h2>
+          <p>Treine no seu ritmo, com benefícios que acompanham seus objetivos.</p>
+        </div>
+        <div class="planos">
+          <article class="card plano-basico">
+            <span class="plano-tag">Comece agora</span>
+            <h3>Básico</h3>
+            <p>Ideal para quem está começando a treinar.</p>
+            <p class="preco"><strong>R$ 69,90</strong><span>/mês</span></p>
+            <ul><li>Acesso à academia</li><li>Área de musculação</li><li>Área de cardio</li><li>Treinos básicos</li></ul>
+            <button onclick="escolherPlano('Básico')">Escolher Básico</button>
+          </article>
+
+          <article class="card plano-premium">
+            <span class="plano-tag destaque">Mais escolhido</span>
+            <h3>Premium</h3>
+            <p>Mais benefícios para acelerar seus resultados.</p>
+            <p class="preco"><strong>R$ 99,90</strong><span>/mês</span></p>
+            <ul><li>Todos os benefícios do Básico</li><li>Aulas coletivas</li><li>Avaliação física</li><li>Treino personalizado</li><li>Acesso em horários especiais</li></ul>
+            <button onclick="escolherPlano('Premium')">Escolher Premium</button>
+          </article>
+
+          <article class="card plano-familia">
+            <span class="plano-tag">Melhor custo em grupo</span>
+            <h3>Família</h3>
+            <p>Treine junto com quem você mais gosta.</p>
+            <p class="preco"><strong>R$ 149,90</strong><span>/mês</span></p>
+            <ul><li>Acesso para até 3 pessoas</li><li>Acesso à academia</li><li>Aulas coletivas</li><li>Avaliação física</li><li>Treino personalizado</li></ul>
+            <button onclick="escolherPlano('Família')">Escolher Família</button>
+          </article>
+        </div>
+      </section>
+
+      <section id="telaPagamento" class="painel oculto">
+        <h2>Finalizar pagamento</h2>
+        <p>Plano escolhido: <strong id="planoEscolhido"></strong></p>
+        <p>Valor mensal: <strong id="valorPlano"></strong></p>
+
+        <label for="unidade">Escolha a unidade</label>
+        <select id="unidade">
+          <option value="">Selecione uma unidade</option>
+          <option>Barra Funda</option>
+          <option>Barueri</option>
+          <option>Brás</option>
+          <option>Diadema</option>
+          <option>Santo Amaro</option>
+          <option>Cotia</option>
+          <option>Mooca</option>
+          <option>Vila Mariana</option>
+        </select>
+
+        <label>Forma de pagamento</label>
+        <div class="opcoes">
+          <label><input type="radio" name="pagamento" value="Débito" onchange="atualizarPagamento()"> Débito</label>
+          <label><input type="radio" name="pagamento" value="Crédito" onchange="atualizarPagamento()"> Crédito</label>
+          <label><input type="radio" name="pagamento" value="Pix" onchange="atualizarPagamento()"> Pix</label>
+          <label><input type="radio" name="pagamento" value="Boleto" onchange="atualizarPagamento()"> Boleto</label>
+        </div>
+
+        <div id="areaParcelas" class="oculto">
+          <label for="parcelas">Parcelamento no crédito</label>
+          <select id="parcelas" onchange="atualizarResumo()"></select>
+          <p id="resumoParcelas"></p>
+        </div>
+
+        <div class="acoes">
+          <button type="button" onclick="voltarPlanos()">Voltar aos planos</button>
+          <button type="button" onclick="finalizar()">Confirmar pagamento</button>
+        </div>
+        <p id="mensagem" role="status"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer" id="contato">
+    <div class="container footer-content">
+      <div>
+        <div class="logo footer-logo">
+          <span class="logo-mark">T</span>
+          <span>Trendelos</span>
+        </div>
+        <p>&copy; 2026 Academia Trendelos</p>
+      </div>
+
+      <div class="contact-block">
+        <h3>Fale conosco</h3>
+        <p>(11) 4000-2026</p>
+        <p>contato@trendelos.com.br</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const planos = {
+      'Básico': { valor: 69.90, parcelas: [1] },
+      'Premium': { valor: 99.90, parcelas: [1, 2] },
+      'Família': { valor: 149.90, parcelas: [1, 2, 3] }
+    };
+    let planoAtual = '';
+
+    function moeda(valor) {
+      return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function escolherPlano(nome) {
+      planoAtual = nome;
+      window.open(`pagamento_de_planos.html?plano=${encodeURIComponent(nome)}`, '_blank');
+    }
+
+    function atualizarPagamento() {
+      const pagamento = document.querySelector('input[name="pagamento"]:checked')?.value || '';
+      const areaParcelas = document.getElementById('areaParcelas');
+      areaParcelas.classList.toggle('oculto', pagamento !== 'Crédito');
+
+      if (pagamento === 'Crédito') {
+        const seletor = document.getElementById('parcelas');
+        seletor.innerHTML = '';
+        planos[planoAtual].parcelas.forEach(numero => {
+          const option = document.createElement('option');
+          option.value = numero;
+          option.textContent = numero === 1 ? 'À vista' : `${numero}x sem juros`;
+          seletor.appendChild(option);
+        });
+        atualizarResumo();
+      }
+      document.getElementById('mensagem').textContent = '';
+    }
+
+    function atualizarResumo() {
+      if (!planoAtual) return;
+      const parcelas = Number(document.getElementById('parcelas').value || 1);
+      const valorParcela = planos[planoAtual].valor / parcelas;
+      document.getElementById('resumoParcelas').textContent = parcelas === 1
+        ? `Pagamento à vista: ${moeda(planos[planoAtual].valor)}.`
+        : `${parcelas} parcelas de ${moeda(valorParcela)}, sem juros.`;
+    }
+
+    function voltarPlanos() {
+      document.getElementById('telaPagamento').classList.add('oculto');
+      document.getElementById('telaPlanos').classList.remove('oculto');
+      document.querySelectorAll('input[name="pagamento"]').forEach(input => input.checked = false);
+      document.getElementById('areaParcelas').classList.add('oculto');
+      document.getElementById('mensagem').textContent = '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function finalizar() {
+      const unidade = document.getElementById('unidade').value;
+      const pagamento = document.querySelector('input[name="pagamento"]:checked')?.value;
+      const mensagem = document.getElementById('mensagem');
+
+      if (!unidade) {
+        mensagem.textContent = 'Por favor, selecione uma unidade.';
+        return;
+      }
+      if (!pagamento) {
+        mensagem.textContent = 'Por favor, escolha uma forma de pagamento.';
+        return;
+      }
+
+      mensagem.textContent = 'Pagamento realizado com sucesso';
+      window.setTimeout(() => {
+        window.location.href = 'pagamento_sucesso.html';
+      }, 500);
+    }
+  </script>
+  <script src="page-transitions.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trendelos | Planos e pagamento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .planos-page {
+      background: #0b0b0f;
+      color: #f2f2f2;
+      font-family: Arial, sans-serif;
+    }
+
+    .planos-page main {
+      flex: 1;
+    }
+
+    .planos-page .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .planos-page .topbar {
+      background: #0d1b2a;
+      border-bottom: 2px solid #1d4ed8;
+      padding: 18px 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .planos-page .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .planos-page .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .planos-page .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .planos-page .logo-mark {
+      background: #1d4ed8;
+      color: white;
+      border-radius: 8px;
+      width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    .planos-page .brand-logo {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 4px;
+      flex-shrink: 0;
+    }
+
+    .planos-page .planos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin: 40px 0;
+    }
+
+    .planos-page .card {
+      background: #111827;
+      border: 1px solid #1e3a8a;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .planos-page .card h3 {
+      color: #ffffff;
+      margin: 0 0 12px;
+      font-size: 1.4rem;
+    }
+
+    .planos-page .card p {
+      color: #d1d5db;
+      margin: 8px 0;
+      line-height: 1.6;
+    }
+
+    .planos-page .preco {
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: #ff6b35;
+      margin: 16px 0;
+    }
+
+    .planos-page .card ul {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0;
+      color: #d1d5db;
+    }
+
+    .planos-page .card ul li {
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .planos-page .card ul li:last-child {
+      border-bottom: none;
+    }
+
+    .planos-page button {
+      background: #1d4ed8;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+      margin-top: 16px;
+    }
+
+    .planos-page button:hover {
+      background: #163a9a;
+      transform: translateY(-3px);
+    }
+
+    .planos-page .painel {
+      background: #111827;
+      border: 1px solid #1e3a8a;
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      margin: 40px 0;
+    }
+
+    .planos-page .painel h2 {
+      color: #ffffff;
+      font-size: 1.8rem;
+      margin-top: 0;
+    }
+
+    .planos-page .painel p {
+      color: #d1d5db;
+    }
+
+    .planos-page .painel strong {
+      color: #ff6b35;
+    }
+
+    .planos-page label {
+      display: block;
+      margin-top: 14px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .planos-page select {
+      width: 100%;
+      border: 1px solid #1e3a8a;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px;
+      border-radius: 8px;
+      margin: 10px 0 14px;
+      font-size: 1rem;
+    }
+
+    .planos-page select option {
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    .planos-page .opcoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .planos-page .opcoes label {
+      font-weight: normal;
+      border: 1px solid #1e3a8a;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 0;
+      color: #d1d5db;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .planos-page .opcoes label:hover {
+      border-color: #1d4ed8;
+      background: rgba(29, 78, 216, 0.1);
+    }
+
+    .planos-page .opcoes input {
+      margin: 0;
+    }
+
+    .planos-page .oculto {
+      display: none;
+    }
+
+    .planos-page .acoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .planos-page .acoes button {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .planos-page .secao {
+      margin-top: 24px;
+    }
+
+    .planos-page .aviso {
+      background: rgba(29, 78, 216, 0.1);
+      border: 1px solid #1e3a8a;
+      padding: 14px;
+      border-radius: 8px;
+      overflow-wrap: anywhere;
+      color: #d1d5db;
+      margin: 12px 0;
+    }
+
+    .planos-page #mensagem {
+      color: #fbbf24;
+      margin-top: 16px;
+      font-weight: bold;
+    }
+
+    .planos-page .footer {
+      background: #020817;
+      border-top: 1px solid #1d4ed8;
+      padding: 30px 0;
+    }
+
+    .planos-page .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .planos-page .contact-block h3 {
+      color: #7dd3fc;
+      margin-bottom: 10px;
+    }
+
+    .planos-page .contact-block p,
+    .planos-page .footer p {
+      color: #d1d5db;
+      margin: 5px 0;
+    }
+
+    .planos-page .dados-pessoais {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+
+    .planos-page .dados-pessoais .campo {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .planos-page .dados-pessoais .campo-largo { grid-column: 1 / -1; }
+
+    .planos-page .dados-pessoais label { margin-top: 0; }
+
+    .planos-page .dados-pessoais input {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid #1e3a8a;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px;
+      font: inherit;
+    }
+
+    @media (max-width: 600px) {
+      .planos-page .painel {
+        padding: 20px;
+      }
+      .planos-page .container {
+        padding: 12px;
+      }
+      .planos-page .dados-pessoais { grid-template-columns: 1fr; }
+      .planos-page .dados-pessoais .campo-largo { grid-column: 1; }
+    }
+  </style>
+</head>
+<body class="planos-page">
+  <header class="topbar">
+    <div class="container nav">
+      <a href="#" class="back-button" aria-label="Voltar para a página anterior" onclick="if (window.history.length > 1) { window.history.back(); } else { window.location.href='telainicial.html'; } return false;">←</a>
+      <div class="logo">
+        <img src="logo/Logo.jpg.jpeg" alt="Trendelos" class="brand-logo" />
+        <span>Trendelos</span>
+      </div>
+      <div class="nav-actions">
+        <a href="telainicial.html" class="banner-button home-button">Home</a>
+        <a href="planoss.html" class="banner-button" aria-current="page">Planos</a>
+        <a href="unidades.html" class="banner-button">Unidades</a>
+        <a href="videos.html" class="banner-button">Vídeos</a>
+        <a href="loja.html" class="banner-button loja-button">Loja</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <section id="telaPlanos">
+        <div class="section-head">
+          <span class="eyebrow dark">Planos de Academia</span>
+          <h2>Escolha o plano ideal para você</h2>
+        </div>
+        <div class="planos">
+          <article class="card">
+            <h3>Básico</h3>
+            <p>Para quem está começando a treinar.</p>
+            <p class="preco">R$ 69,90/mês</p>
+            <ul><li>Acesso à academia</li><li>Área de musculação</li><li>Área de cardio</li><li>Treinos básicos</li></ul>
+            <button onclick="escolherPlano('Básico')">Escolher plano</button>
+          </article>
+          <article class="card">
+            <h3>Premium</h3>
+            <p>Mais benefícios para melhorar seus resultados.</p>
+            <p class="preco">R$ 99,90/mês</p>
+            <ul><li>Todos os benefícios do Básico</li><li>Aulas coletivas</li><li>Avaliação física</li><li>Treino personalizado</li><li>Acesso em horários especiais</li></ul>
+            <button onclick="escolherPlano('Premium')">Escolher plano</button>
+          </article>
+          <article class="card">
+            <h3>Família</h3>
+            <p>Uma opção para treinar com quem você gosta.</p>
+            <p class="preco">R$ 149,90/mês</p>
+            <ul><li>Até 3 pessoas</li><li>Acesso à academia</li><li>Aulas coletivas</li><li>Avaliação física</li><li>Treino personalizado</li></ul>
+            <button onclick="escolherPlano('Família')">Escolher plano</button>
+          </article>
+        </div>
+      </section>
+
+      <section id="telaPagamento" class="painel oculto">
+        <h2>Finalizar inscrição</h2>
+        <p>Plano escolhido: <strong id="planoEscolhido"></strong></p>
+        <p>Valor mensal: <strong id="valorPlano"></strong></p>
+
+        <label for="unidade">Escolha a unidade</label>
+        <select id="unidade">
+          <option value="">Selecione uma unidade</option>
+          <option>Barra Funda</option><option>Barueri</option><option>Brás</option>
+          <option>Diadema</option><option>Santo Amaro</option><option>Cotia</option>
+          <option>Mooca</option><option>Vila Mariana</option>
+        </select>
+
+        <label>Forma de pagamento</label>
+        <div class="opcoes">
+          <label><input type="radio" name="pagamento" value="Débito" onchange="atualizarPagamento()">Débito</label>
+          <label><input type="radio" name="pagamento" value="Crédito" onchange="atualizarPagamento()">Crédito</label>
+          <label><input type="radio" name="pagamento" value="Pix" onchange="atualizarPagamento()">Pix</label>
+          <label><input type="radio" name="pagamento" value="Boleto" onchange="atualizarPagamento()">Boleto</label>
+        </div>
+
+        <div id="areaParcelas" class="oculto">
+          <label for="parcelas">Parcelamento no crédito</label>
+          <select id="parcelas" onchange="atualizarResumo()"></select>
+          <p id="resumoParcelas"></p>
+        </div>
+
+        <div id="areaPix" class="oculto secao">
+          <h3>Pagamento via Pix</h3>
+          <div style="font-size:70px;text-align:center" aria-label="QR Code Pix">▦</div>
+          <p><strong>Código Pix:</strong></p>
+          <p class="aviso" id="codigoPix">TRENDELOS-PIX-DEMONSTRACAO</p>
+          <button type="button" onclick="copiarTexto('codigoPix')">Copiar código Pix</button>
+        </div>
+
+        <div id="areaBoleto" class="oculto secao">
+          <h3>Boleto bancário</h3>
+          <p class="aviso" id="codigoBoleto">||| || ||| | || |||| || | ||| || ||||</p>
+          <p><strong>Linha digitável:</strong></p>
+          <p class="aviso">00000.00000 00000.000000 00000.000000 0 00000000000000</p>
+        </div>
+
+        <div class="secao oculto" id="dadosPessoais">
+          <h3>Dados pessoais</h3>
+          <div class="dados-pessoais">
+            <div class="campo">
+              <label for="nomeCadastro">Nome completo</label>
+              <input id="nomeCadastro" type="text" placeholder="Digite seu nome completo" autocomplete="name">
+            </div>
+            <div class="campo">
+              <label for="cpfCadastro">CPF</label>
+              <input id="cpfCadastro" type="text" inputmode="numeric" maxlength="14" placeholder="000.000.000-00">
+            </div>
+            <div class="campo">
+              <label for="nascimentoCadastro">Data de nascimento</label>
+              <input id="nascimentoCadastro" type="date" autocomplete="bday">
+            </div>
+            <div class="campo">
+              <label for="telefoneCadastro">Telefone / WhatsApp</label>
+              <input id="telefoneCadastro" type="tel" maxlength="15" placeholder="(11) 99999-9999" autocomplete="tel">
+            </div>
+            <div class="campo campo-largo">
+              <label for="emailCadastro">E-mail</label>
+              <input id="emailCadastro" type="email" placeholder="seuemail@email.com" autocomplete="email">
+            </div>
+          </div>
+        </div>
+
+        <div class="acoes">
+          <button type="button" onclick="voltarPlanos()">Voltar aos planos</button>
+          <button type="button" onclick="finalizar()">Confirmar inscrição</button>
+        </div>
+        <p id="mensagem" role="status"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer" id="contato">
+    <div class="container footer-content">
+      <div>
+        <div class="logo footer-logo">
+          <span class="logo-mark">Td</span>
+          <span>Trendelos</span>
+        </div>
+        <p>&copy; 2026 Academia Trendelos</p>
+      </div>
+
+      <div class="contact-block">
+        <h3>Fale conosco</h3>
+        <p>(11) 4000-2026</p>
+        <p>contato@trendelos.com.br</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const planos = {
+      'Básico': { valor: 69.90, parcelas: [1] },
+      'Premium': { valor: 99.90, parcelas: [1, 2] },
+      'Família': { valor: 149.90, parcelas: [1, 2, 3] }
+    };
+    let planoAtual = '';
+
+    function moeda(valor) {
+      return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function escolherPlano(nome) {
+      planoAtual = nome;
+      document.getElementById('planoEscolhido').textContent = nome;
+      document.getElementById('valorPlano').textContent = moeda(planos[nome].valor) + '/mês';
+      document.getElementById('telaPlanos').classList.add('oculto');
+      document.getElementById('telaPagamento').classList.remove('oculto');
+      document.getElementById('mensagem').textContent = '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function voltarPlanos() {
+      document.getElementById('telaPagamento').classList.add('oculto');
+      document.getElementById('telaPlanos').classList.remove('oculto');
+      document.getElementById('mensagem').textContent = '';
+    }
+
+    function atualizarPagamento() {
+      const pagamento = document.querySelector('input[name="pagamento"]:checked')?.value || '';
+      const areaParcelas = document.getElementById('areaParcelas');
+      const areaPix = document.getElementById('areaPix');
+      const areaBoleto = document.getElementById('areaBoleto');
+      const dadosPessoais = document.getElementById('dadosPessoais');
+      areaParcelas.classList.toggle('oculto', pagamento !== 'Crédito');
+      areaPix.classList.toggle('oculto', pagamento !== 'Pix');
+      areaBoleto.classList.toggle('oculto', pagamento !== 'Boleto');
+      dadosPessoais.classList.toggle('oculto', pagamento === 'Crédito' || pagamento === 'Débito');
+
+      if (pagamento === 'Crédito') {
+        const seletor = document.getElementById('parcelas');
+        seletor.innerHTML = '';
+        planos[planoAtual].parcelas.forEach(n => {
+          const option = document.createElement('option');
+          option.value = n;
+          option.textContent = n === 1 ? 'À vista' : `${n}x sem juros`;
+          seletor.appendChild(option);
+        });
+        atualizarResumo();
+      }
+      document.getElementById('mensagem').textContent = '';
+    }
+
+    function atualizarResumo() {
+      if (!planoAtual) return;
+      const n = Number(document.getElementById('parcelas').value || 1);
+      const valorParcela = planos[planoAtual].valor / n;
+      document.getElementById('resumoParcelas').textContent =
+        n === 1 ? `Pagamento à vista: ${moeda(planos[planoAtual].valor)}.` :
+        `${n} parcelas de ${moeda(valorParcela)}, sem juros.`;
+    }
+
+    function copiarTexto(id) {
+      const texto = document.getElementById(id).textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(texto).then(() => alert('Código copiado!'))
+          .catch(() => alert(texto));
+      } else {
+        alert(texto);
+      }
+    }
+
+    function finalizar() {
+      const dados = {
+        nome: document.getElementById('nomeCadastro').value.trim(),
+        cpf: document.getElementById('cpfCadastro').value.trim(),
+        nascimento: document.getElementById('nascimentoCadastro').value,
+        telefone: document.getElementById('telefoneCadastro').value.trim(),
+        email: document.getElementById('emailCadastro').value.trim()
+      };
+      const unidade = document.getElementById('unidade').value;
+      const pagamento = document.querySelector('input[name="pagamento"]:checked')?.value;
+      const mensagem = document.getElementById('mensagem');
+
+      if (!dados.nome) { mensagem.textContent = 'Por favor, informe seu nome completo.'; return; }
+      if (dados.cpf.replace(/\D/g, '').length !== 11) { mensagem.textContent = 'Por favor, informe um CPF válido.'; return; }
+      if (!dados.nascimento) { mensagem.textContent = 'Por favor, informe sua data de nascimento.'; return; }
+      if (dados.telefone.replace(/\D/g, '').length < 10) { mensagem.textContent = 'Por favor, informe seu telefone ou WhatsApp.'; return; }
+      if (!dados.email || !dados.email.includes('@')) { mensagem.textContent = 'Por favor, informe um e-mail válido.'; return; }
+      if (!unidade) { mensagem.textContent = 'Por favor, selecione uma unidade.'; return; }
+      if (!pagamento) { mensagem.textContent = 'Por favor, escolha uma forma de pagamento.'; return; }
+
+      sessionStorage.setItem('dadosCadastroPlano', JSON.stringify({
+        ...dados, unidade, plano: planoAtual, pagamento
+      }));
+
+      mensagem.textContent = 'Pagamento realizado com sucesso';
+      window.setTimeout(() => {
+        window.location.href = 'pagamento_sucesso.html';
+      }, 500);
+    }
+
+    document.getElementById('cpfCadastro').addEventListener('input', (event) => {
+      let cpf = event.target.value.replace(/\D/g, '').slice(0, 11);
+      if (cpf.length > 9) cpf = `${cpf.slice(0, 3)}.${cpf.slice(3, 6)}.${cpf.slice(6, 9)}-${cpf.slice(9)}`;
+      else if (cpf.length > 6) cpf = `${cpf.slice(0, 3)}.${cpf.slice(3, 6)}.${cpf.slice(6)}`;
+      else if (cpf.length > 3) cpf = `${cpf.slice(0, 3)}.${cpf.slice(3)}`;
+      event.target.value = cpf;
+    });
+
+    document.getElementById('telefoneCadastro').addEventListener('input', (event) => {
+      let telefone = event.target.value.replace(/\D/g, '').slice(0, 11);
+      if (telefone.length > 10) telefone = `(${telefone.slice(0, 2)}) ${telefone.slice(2, 7)}-${telefone.slice(7)}`;
+      else if (telefone.length > 6) telefone = `(${telefone.slice(0, 2)}) ${telefone.slice(2, 6)}-${telefone.slice(6)}`;
+      else if (telefone.length > 2) telefone = `(${telefone.slice(0, 2)}) ${telefone.slice(2)}`;
+      event.target.value = telefone;
+    });
+  </script>
+  <script src="page-transitions.js"></script>
+</body>
+</html>

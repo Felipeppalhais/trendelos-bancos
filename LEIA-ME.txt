@@ -1,0 +1,55 @@
+# Trendelos - Backend conectado ao MySQL
+
+## 1. Requisitos
+- Java 21
+- MySQL 8 ou compatível
+- IntelliJ IDEA com suporte a Maven
+
+## 2. Criar o banco
+1. Abra o MySQL Workbench.
+2. Abra e execute o arquivo `novo.sql` enviado junto com o projeto.
+3. Confirme que o schema `trendelos` foi criado.
+
+O script contém dados de exemplo. Se já executou o script, não precisa executá-lo novamente para iniciar o backend.
+
+## 3. Configurar a senha do MySQL
+Abra `src/main/resources/application.properties`.
+
+Por padrão, o projeto usa:
+- endereço: `localhost:3306/trendelos`
+- usuário: `root`
+- senha: vazia
+
+Se seu usuário root tiver senha, substitua `${DB_PASSWORD:}` pela senha, por exemplo:
+`spring.datasource.password=MinhaSenha`
+
+Não compartilhe sua senha.
+
+## 4. Abrir e executar
+1. Extraia o ZIP.
+2. No IntelliJ, clique em **File > Open** e selecione a pasta que contém `pom.xml`.
+3. Aguarde o Maven baixar as dependências.
+4. Configure o Project SDK como Java 21.
+5. Execute `AcademiaApplication.java`.
+
+O backend inicia em `http://localhost:8080`, e o site completo abre em `http://localhost:8080/` (pasta `src/main/resources/static`).
+
+## 5. Endpoints REST disponíveis
+- `POST /api/inscricoes` (usado pelo site para matricular)
+- `GET /api/clientes` e `POST /api/clientes`
+- `GET /api/unidades` e `POST /api/unidades`
+- `GET /api/planos` e `POST /api/planos`
+- `GET /api/categorias` e `POST /api/categorias`
+- `GET /api/produtos` e `POST /api/produtos`
+- `GET /api/matriculas` e `POST /api/matriculas`
+- `GET /api/pedidos` e `POST /api/pedidos`
+- `GET /api/itens-pedido` e `POST /api/itens-pedido`
+- `GET /api/pagamentos` e `POST /api/pagamentos`
+
+Os demais módulos possuem operações de consulta, cadastro, edição e exclusão. O controller de clientes, nesta versão, possui consulta e cadastro. Use `GET` para conferir os registros do banco.
+
+## 6. Importante
+- `ddl-auto=none` significa que o Spring não cria, altera nem apaga tabelas; ele utiliza a estrutura criada pelo `novo.sql`.
+- O campo `data_nascimento` foi removido da entidade Cliente porque não existe na tabela `cliente` do `novo.sql`.
+- Se aparecer erro de acesso negado, confira usuário e senha do MySQL.
+- Se aparecer erro de conexão recusada, inicie o serviço MySQL.

@@ -1,0 +1,40 @@
+# Sobe o MySQL e o backend (com o site) juntos:  docker compose up -d --build
+# Site e API:  http://localhost:8080
+# Os dados do banco ficam guardados no volume "trendelos-dados" (continuam mesmo se você desligar).
+services:
+  mysql:
+    image: mysql:8
+    container_name: trendelos-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: trendelos
+      MYSQL_DATABASE: trendelos
+    ports:
+      - "3306:3306"
+    volumes:
+      - trendelos-dados:/var/lib/mysql
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-ptrendelos"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    container_name: trendelos-app
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      MYSQLHOST: mysql
+      MYSQLPORT: "3306"
+      MYSQLDATABASE: trendelos
+      MYSQLUSER: root
+      MYSQLPASSWORD: trendelos
+    ports:
+      - "8080:8080"
+
+volumes:
+  trendelos-dados:

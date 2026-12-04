@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trendelos | Loja de Produtos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="loja-page">
+    <header class="topbar">
+        <div class="container nav">
+            <a href="#" class="back-button" aria-label="Voltar para a página anterior" onclick="if (window.history.length > 1) { window.history.back(); } else { window.location.href='telainicial.html'; } return false;">←</a>
+            <div class="logo">
+                <img src="logo/Logo.jpg.jpeg" alt="Trendelos" class="brand-logo" />
+                <span>Trendelos</span>
+            </div>
+
+            <div class="nav-actions">
+                <a href="telainicial.html" class="banner-button home-button">Home</a>
+                <a href="planos.html" class="banner-button">Planos</a>
+                <a href="unidades.html" class="banner-button">Unidades</a>
+                <a href="videos.html" class="banner-button">Vídeos</a>
+                <a href="loja.html" class="banner-button loja-button" aria-current="page">Loja</a>
+                <button type="button" class="cart-button" id="abrirCarrinho" aria-label="Abrir carrinho">
+                    <span aria-hidden="true">🛒</span>
+                    <span>Carrinho</span>
+                    <strong id="cartCount">0</strong>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="loja" id="produtos">
+        <div class="container">
+            <div class="section-head">
+                <h2>Nossos Produtos</h2>
+                <p>Qualidade e estilo que complementam sua rotina de treino</p>
+            </div>
+
+            <div class="categoria-menu" aria-label="Categorias de produtos">
+                <button class="categoria-item active" data-target="camisas">Blusas de Frio</button>
+                <button class="categoria-item" data-target="garrafas">Garrafas</button>
+                <button class="categoria-item" data-target="suplementos">Suplementos</button>
+                <button class="categoria-item" data-target="toalhas">Toalhas</button>
+                <button class="categoria-item" data-target="fones">Fones</button>
+            </div>
+
+            <div class="produtos-list">
+                <!-- Blusas de Frio -->
+                <section class="categoria" id="camisas" data-categoria="camisas">
+                    <h3 class="categoria-titulo">Blusas de Frio</h3>
+                    <div class="produtos-grid">
+                        <div class="produto-card" data-categoria="camisas" data-gallery='["loja/Blusas/blusaAzul/BlusaAzul.jpg","loja/Blusas/blusaAzul/pessoacblusaAzul.jpg"]'>
+                            <div class="produto-img">
+                                <img class="produto-imagem" src="loja/Blusas/blusaAzul/BlusaAzul.jpg" alt="Camisa 1">
+                                <span class="badge">-20%</span>
+                            </div>
+                            <div class="produto-info">
+                                <h3>Blusa de Frio Academia Trendelos Azul</h3>
+                                <p class="descricao">Tecido respirável com tecnologia anti-umidade</p>
+                                <div class="preco">
+                                    <span class="preco-original">R$ 189,90</span>
+                                    <span class="preco-atual">R$ 149,90</span>
+                                </div>
+                                <a href="#" class="btn-comprar">Comprar agora</a>
+                            </div>
+                        </div>
+
+                        <div class="produto-card" data-categoria="camisas" data-gallery='["loja/Blusas/blusapreta/BlusaPreta.jpg","loja/Blusas/blusapreta/pessoacblusapreta.jpg"]'>
+                            <div class="produto-img">
+                                <img class="produto-imagem" src="loja/Blusas/blusapreta/BlusaPreta.jpg" alt="Camisa 2">
+                            </div>
+                            <div class="produto-info">
+                                <h3>Blusa de Frio Academia Trendelos Preta</h3>
+                                <p class="descricao">Corte premium com acabamento nas costuras</p>
+                                <div class="preco">
+                                    <span class="preco-atual">R$ 159,90</span>
+                                </div>
+                                <a href="#" class="btn-comprar">Comprar agora</a>
+                            </div>
+                        </div>
+
+                        <div class="produto-card" data-categoria="camisas" data-gallery='["loja/Blusas/blusaAzulepreto/BlusaAzulcPreto.jpg","loja/Blusas/blusaAzulepreto/pessoacblusaAzulcpreto.jpg"]'>
+                            <div class="produto-img">
+                                <img class="produto-imagem" src="loja/Blusas/blusaAzulepreto/BlusaAzulcPreto.jpg" alt="Camisa 3">
+                                <span class="badge promocao">NOVO</span>
+                            </div>
+                            <div class="produto-info">
+                                <h3>Blusa de Frio Academia Trendelos azul e preta</h3>
+                                <p class="descricao">Design exclusivo com estampa especial</p>
+                                <div class="preco">
+                                    <span class="preco-atual">R$ 169,90</span>
+                                </div>
+                                <a href="#" class="btn-comprar">Comprar agora</a>
+                            </div>
+                        </div>
+
+                        <div class="produto-card" data-categoria="camisas" data-gallery='["loja/Blusas/blusapretaeazul/BlusaPretaeAzul.jpg","loja/Blusas/blusapretaeazul/pessoacblusapretacazul.jpg"]'>
+                            <div class="produto-img">
+                                <img class="produto-imagem" src="loja/Blusas/blusapretaeazul/BlusaPretaeAzul.jpg" alt="Camisa 4">
+                            </div>
+                            <div class="produto-info">
+                                <h3>Blusa de Frio Academia Trendelos Preta e Azul</h3>
+                                <p class="descricao">Essencial versátil para treinos diários</p>
+                                <div class="preco">
+                                    <span class="preco-atual">R$ 179,90</span>
+                                </div>
+                                <a href="#" class="btn-comprar">Comprar agora</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- GARRAFAS -->
+                <section class="categoria" id="garrafas" data-categoria="garrafas">
+                    <h3 class="categoria-titulo">Garrafas</h3>
+                    <div class="produtos-grid">
+                        <div class="produto-card" data-categoria="garrafas" data-gallery='["loja/Garrafas/garrafapreta/GarrafaPreta.jpeg","loja/Garrafas/garrafapreta/maonagarrafapreta.jpg"]'>
+                            <div class="produto-img">
+                                <img class="produto-imagem" src="loja/Garrafas/garrafapreta/GarrafaPreta.jpeg" alt="Garrafa 1">
+                                <span class="badge">-15%</span>
+                            </div>
+                            <div class="produto-info">
+                                <h3>Garrafa Térmica 750ml</h3>
+                                <p class="descricao">Mantém bebida gelada até 24 horas</p>
+                                <div class="preco">
+                                    <span class="preco-original">R$ 49,90</span>
+                                    <span class="preco-atual">R$ 39,90</span>
+                                </div>
+                                <a href="#" class="btn-comprar">Comprar agora</a>
+                            </div>
+                        </div>
+
+                        <div class="produto-card" data-categoria="garrafas" data-gallery='["loja/Garrafas/garrafatransparente/GarrafaTransparente.jpeg","loja/Garrafas/garrafatransparente/maonagarrafatransparente.jpg"]'>
+                            <div class="produto-img">
+                                <img class="produto-imagem" src="loja/Garrafas/garrafatransparente/GarrafaTransparente.jpeg" alt="Garrafa 2">
+                            </div>
+                            <div class="produto-info">
+                                <h3>Garrafa Transparente 750ml</h3>
+                                <p class="descricao">Com marcador de horários para beber água</p>
+                                <div class="preco">
+                                    <span class="preco-atual">R$ 34,90</span>
+                                </div>
+                                <a href="#" class="btn-comprar">Comprar agora</a>
+                            </div>
+                        </div>
+
+                        <div class="produto-card" data-categoria="garrafas" data-gallery='["loja/Garrafas/garrafaAzul/GarrafaAzul.jpeg","loja/Garrafas/garrafaAzul/maonagarrafaAzul.jpg"]'>
+                            <div class="produto-img">
+                                <img class="produto-imagem" src="loja/Garrafas/garrafaAzul/GarrafaAzul.jpeg" alt="Garrafa 3">
+                                <span class="badge promocao">NOVO</span>
+                            </div>
+                            <div class="produto-info">
+                                <h3>Garrafa Térmica 750ml</h3>
+                                <p class="descricao">Design elegante para qualquer ambiente</p>
+                                <div class="preco">
+                                    <span class="preco-atual">R$ 44,90</span>
+                                </div>
+                                <a href="#" class="btn-comprar">Comprar agora</a>
+                            </div>
+                        </div>
+
+                        <div class="produto-card" data-categoria="garrafas" data-gallery='["loja/Garrafas/garrafabranca/GarrafaBranca.jpeg","loja/Garrafas/garrafabranca/maonagarrafabranca.jpg"]'>
+                            <div class="produto-img">
+                                <img class="produto-imagem" src="loja/Garrafas/garrafabranca/GarrafaBranca.jpeg" alt="Garrafa 4">
+                            </div>
+                            <div class="produto-info">
+                                <h3>Garrafa Térmica 750ml</h3>
+                                <p class="descricao">Perfeita para mochilas e bolsas de treino</p>
+                                <div class="preco">
+                                    <span class="preco-atual">R$ 29,90</span>
+                                </div>
+                                <a href="#" class="btn-comprar">Comprar agora</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TOALHAS -->
+                <section class="categoria" id="toalhas" data-categoria="toalhas">
+                    <h3 class="categoria-titulo">Toalhas</h3>
+                    <div class="produtos-grid">
+                        <div class="produto-card" data-categoria="toalhas" data-gallery='["loja/Toalhas/toalhaAzulcpreto/toalhaazulcpreto.jpg","loja/Toalhas/toalhaAzulcpreto/pessoactoalhaAzulcpreto.jpg"]'>
+                            <div class="produto-img">
+                                <img class="produto-imagem" src="loja/Toalhas/toalhaAzulcpreto/toalhaazulcpreto.jpg" alt="Toalha Azul e Preta">
+                                <span class="badge">-25%</span>
+                            </div>
+                            <div class="produto-info">
+                                <h3>Toalha Azul e Preta</h3>
+                                <p class="descricao">Tecido macio e absorvente para treino e uso diário.</p>
+                                <div class="preco">
+                                    <span class="preco-original">R$ 69,90</span>
+                                    <span class="preco-atual">R$ 49,90</span>
+                                </div>
+                                <a href="#" class="btn-comprar">Comprar agora</a>
+                            </div>
+                        </div>
+
+                        <div class="produto-card" data-categoria="toalhas" data-gallery='["loja/Toalhas/toalhapretacazul/toalhapretacazul.jpg","loja/Toalhas/toalhapretacazul/pessoactoalhapretacazul.jpg"]'>
+                            <div class="produto-img">
+                                <img class="produto-imagem" src="loja/Toalhas/toalhapretacazul/toalhapretacazul.jpg" alt="Toalha Preta e Azul">
+                            </div>
+                            <div class="produto-info">
+                                <h3>Toalha Preta e Azul</h3>
+                                <p class="descricao">Visual esportivo, funcional e confortável para seu dia a dia.</p>
+                                <div class="preco">
+                                    <span class="preco-original">R$ 69,90</span>
+                                    <span class="preco-atual">R$ 54,90</span>
+                                </div>
+                                <a href="#" class="btn-comprar">Comprar agora</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SUPLEMENTOS -->
+                <section class="categoria" id="suplementos" data-categoria="suplementos">
+                    <h3 class="categoria-titulo">Suplementos</h3>
+                    <div class="produtos-grid">
+                        <div class="produto-card" data-categoria="suplementos" data-gallery='["loja/Suplementos/pretreino/pretreino.jpg","loja/Suplementos/pretreino/pretreinoscoop.jpg","loja/Suplementos/pretreino/pretreinotabelanutri.jpg"]'>
+                            <div class="produto-img">
+                                <img class="produto-imagem" src="loja/Suplementos/pretreino/pretreino.jpg" alt="Pré-treino Trendelos">
+                                <span class="badge">-10%</span>
+                            </div>
+                            <div class="produto-info">
+                                <h3>Pré-treino Trendelos</h3>
+                                <p class="descricao">Fórmula energizante para aumentar desempenho.</p>
+                                <div class="preco">
+                                    <span class="preco-original">R$ 129,90</span>
+                                    <span class="preco-atual">R$ 99,90</span>
+                                </div>
+                                <a href="#" class="btn-comprar">Comprar agora</a>
+                            </div>
+                        </div>
+
+                        <div class="produto-card" data-categoria="suplementos" data-gallery='["loja/Suplementos/creatina/creatina.jpg","loja/Suplementos/creatina/creatinascoop.jpg","loja/Suplementos/creatina/creatinatabelanutri.jpg"]'>
+                            <div class="produto-img">
+                                <img class="produto-imagem" src="loja/Suplementos/creatina/creatina.jpg" alt="Creatina Micronizada">
+                            </div>
+                            <div class="produto-info">
+                                <h3>Creatina Micronizada</h3>
+                                <p class="descricao">Aumenta força e performance nos treinos.</p>
+                                <div class="preco">
+                                    <span class="preco-atual">R$ 79,90</span>
+                                </div>
+                                <a href="#" class="btn-comprar">Comprar agora</a>
+                            </div>
+                        </div>
+
+                        <div class="produto-card" data-categoria="suplementos" data-gallery='["loja/Suplementos/wheybaunilhacmorango/wheybaunilhacmorango.jpg","loja/Suplementos/wheybaunilhacmorango/wheybauinilhacmorangoscoop.jpg","loja/Suplementos/wheybaunilhacmorango/wheybaunilhacmorangotabelanutri.jpg"]'>
+                            <div class="produto-img">
+                                <img class="produto-imagem" src="loja/Suplementos/wheybaunilhacmorango/wheybaunilhacmorango.jpg" alt="Whey Baunilha com Morango">
+                            </div>
+                            <div class="produto-info">
+                                <h3>Whey Baunilha com Morango</h3>
+                                <p class="descricao">Proteína saborosa para ajudar na recuperação muscular.</p>
+                                <div class="preco">
+                                    <span class="preco-atual">R$ 119,90</span>
+                                </div>
+                                <a href="#" class="btn-comprar">Comprar agora</a>
+                            </div>
+                        </div>
+
+                        <div class="produto-card" data-categoria="suplementos" data-gallery='["loja/Suplementos/wheychocolate/wheychocolate.jpg","loja/Suplementos/wheychocolate/wheychocscoop.jpg","loja/Suplementos/wheychocolate/wheychoctabelanutri.jpg"]'>
+                            <div class="produto-img">
+                                <img class="produto-imagem" src="loja/Suplementos/wheychocolate/wheychocolate.jpg" alt="Whey Chocolate">
+                            </div>
+                            <div class="produto-info">
+                                <h3>Whey Chocolate</h3>
+                                <p class="descricao">Sabor intenso e prática para o dia a dia.</p>
+                                <div class="preco">
+                                    <span class="preco-atual">R$ 119,90</span>
+                                </div>
+                                <a href="#" class="btn-comprar">Comprar agora</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FONES -->
+                <section class="categoria" id="fones" data-categoria="fones">
+                    <h3 class="categoria-titulo">Fones</h3>
+                    <div class="produtos-grid">
+                        <div class="produto-card" data-categoria="fones" data-gallery='["loja/Fones/foneazulcpreto/fondeazulcpreto.jpg","loja/Fones/foneazulcpreto/pessoacfoneAzulcpreto.jpg"]'>
+                            <div class="produto-img">
+                                <img class="produto-imagem" src="loja/Fones/foneazulcpreto/fondeazulcpreto.jpg" alt="Fone Azul e Preto">
+                                <span class="badge">-30%</span>
+                            </div>
+                            <div class="produto-info">
+                                <h3>Fone Azul e Preto</h3>
+                                <p class="descricao">Som nítido, conforto para treinos e uso diário.</p>
+                                <div class="preco">
+                                    <span class="preco-original">R$ 179,90</span>
+                                    <span class="preco-atual">R$ 129,90</span>
+                                </div>
+                                <a href="#" class="btn-comprar">Comprar agora</a>
+                            </div>
+                        </div>
+
+                        <div class="produto-card" data-categoria="fones" data-gallery='["loja/Fones/fonepretocazul/fonepretocazul.jpg","loja/Fones/fonepretocazul/pessoacfonepretocazul.jpg"]'>
+                            <div class="produto-img">
+                                <img class="produto-imagem" src="loja/Fones/fonepretocazul/fonepretocazul.jpg" alt="Fone Preto e Azul">
+                            </div>
+                            <div class="produto-info">
+                                <h3>Fone Preto e Azul</h3>
+                                <p class="descricao">Design esportivo e áudio envolvente para seu dia a dia.</p>
+                                <div class="preco">
+                                    <span class="preco-atual">R$ 149,90</span>
+                                </div>
+                                <a href="#" class="btn-comprar">Comprar agora</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </section>
+
+    <div class="produto-modal" id="produtoModal" aria-hidden="true">
+        <div class="produto-modal-content" role="dialog" aria-modal="true" aria-labelledby="modalProdutoNome">
+            <button class="modal-close" type="button" aria-label="Fechar detalhes do produto">×</button>
+
+            <div class="modal-gallery">
+                <button class="gallery-nav prev" type="button" aria-label="Imagem anterior">‹</button>
+                <img id="modalProdutoImagem" class="modal-main-image" src="" alt="Produto selecionado">
+                <button class="gallery-nav next" type="button" aria-label="Próxima imagem">›</button>
+                <div class="modal-thumbs" id="modalThumbs"></div>
+            </div>
+
+            <div class="modal-details">
+                <span class="modal-categoria" id="modalProdutoCategoria">Produto</span>
+                <h2 id="modalProdutoNome">Nome do produto</h2>
+                <p id="modalProdutoDescricao">Descrição do produto</p>
+                <div class="modal-price-row">
+                    <span class="preco-original" id="modalProdutoOriginal"></span>
+                    <span class="modal-preco" id="modalProdutoPreco">R$ 0,00</span>
+                </div>
+                <div class="modal-quantidade">
+                    <span>Quantidade:</span>
+                    <button id="diminuirQuantidade" type="button" aria-label="Diminuir quantidade">−</button>
+                    <input id="quantidadeProduto" type="number" value="1" min="1" max="10" readonly>
+                    <button id="aumentarQuantidade" type="button" aria-label="Aumentar quantidade">+</button>
+                </div>
+                <a class="modal-comprar" id="modalProdutoLink" href="formadepagamento_loja.html" target="_blank" rel="noopener noreferrer">Adicionar ao carrinho</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div>
+                <div class="logo footer-logo">
+                    <span class="logo-mark">T</span>
+                    <span>Trendelos</span>
+                </div>
+                <p>Mais do que uma academia: uma rotina de bem-estar e transformação.</p>
+            </div>
+
+            <div class="contact-block">
+                <h3>Fale conosco</h3>
+                <p>(11) 4000-2026</p>
+                <p>contato@trendelos.com.br</p>
+                <p>Rua das Flores, 365 - Centro</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://www.instagram.com/academia_trendelos/?hl=en" class="instagram-float" target="_blank" rel="noreferrer" aria-label="Seguir no Instagram">Instagram</a>
+
+    <div class="cart-overlay" id="cartOverlay" aria-hidden="true"></div>
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Carrinho de compras" aria-hidden="true">
+        <div class="cart-header">
+            <div>
+                <span class="cart-kicker">Sua seleção</span>
+                <h2>Carrinho</h2>
+            </div>
+            <button type="button" class="cart-close" id="fecharCarrinho" aria-label="Fechar carrinho">×</button>
+        </div>
+
+        <div class="cart-items" id="cartItems">
+            <p class="cart-empty">Seu carrinho está vazio.</p>
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <strong id="cartTotal">R$ 0,00</strong>
+            </div>
+            <button type="button" class="cart-buy" id="comprarCarrinho">Comprar tudo</button>
+        </div>
+    </aside>
+
+    <script>
+        const categoriaButtons = document.querySelectorAll('.categoria-item');
+        const categoriaSections = document.querySelectorAll('.categoria');
+
+        function mostrarCategoria(id) {
+            categoriaSections.forEach((section) => {
+                section.style.display = 'block';
+            });
+
+            categoriaButtons.forEach((btn) => {
+                btn.classList.toggle('active', btn.dataset.target === id);
+            });
+        }
+
+        categoriaButtons.forEach((button) => {
+            button.addEventListener('click', () => {
+                const targetId = button.dataset.target;
+                const section = document.getElementById(targetId);
+
+                mostrarCategoria(targetId);
+
+                if (section) {
+                    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        mostrarCategoria('camisas');
+
+        const modal = document.getElementById('produtoModal');
+        const modalImagem = document.getElementById('modalProdutoImagem');
+        const modalCategoria = document.getElementById('modalProdutoCategoria');
+        const modalNome = document.getElementById('modalProdutoNome');
+        const modalDescricao = document.getElementById('modalProdutoDescricao');
+        const modalOriginal = document.getElementById('modalProdutoOriginal');
+        const modalPreco = document.getElementById('modalProdutoPreco');
+        const modalLink = document.getElementById('modalProdutoLink');
+        const closeButton = document.querySelector('.modal-close');
+        const modalThumbs = document.getElementById('modalThumbs');
+        const prevGalleryButton = document.querySelector('.gallery-nav.prev');
+        const nextGalleryButton = document.querySelector('.gallery-nav.next');
+
+        const categoriaLabels = {
+            camisas: 'Blusas de Frio',
+            garrafas: 'Garrafas',
+            suplementos: 'Suplementos',
+            toalhas: 'Toalhas',
+            fones: 'Fones'
+        };
+
+        let modalImages = [];
+        let modalCurrentIndex = 0;
+        let produtoAtual = { nome: 'Produto', preco: 'R$ 0,00' };
+
+        function renderModalGallery() {
+            modalThumbs.innerHTML = '';
+
+            const validImages = modalImages.filter((src) => !!src && src.trim() !== '');
+            if (validImages.length === 0) {
+                modalImagem.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="100%" height="100%" fill="#0f172a"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#94a3b8" font-size="24" font-family="Arial">Imagem indisponível</text></svg>');
+                modalImagem.alt = 'Imagem indisponível';
+                return;
+            }
+
+            modalImages = validImages;
+            if (modalCurrentIndex >= modalImages.length) {
+                modalCurrentIndex = 0;
+            }
+
+            modalImages.forEach((image, index) => {
+                const thumb = document.createElement('button');
+                thumb.type = 'button';
+                thumb.className = 'modal-thumb' + (index === modalCurrentIndex ? ' active' : '');
+                thumb.style.backgroundImage = `url('${image}')`;
+                thumb.setAttribute('aria-label', `Mostrar imagem ${index + 1}`);
+                thumb.addEventListener('click', () => {
+                    modalCurrentIndex = index;
+                    renderModalGallery();
+                });
+                modalThumbs.appendChild(thumb);
+            });
+
+            modalImagem.src = modalImages[modalCurrentIndex];
+            modalImagem.alt = `${modalNome.textContent} - imagem ${modalCurrentIndex + 1}`;
+            modalImagem.onerror = () => {
+                const fallback = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="100%" height="100%" fill="#0f172a"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#94a3b8" font-size="24" font-family="Arial">Imagem indisponível</text></svg>');
+                modalImagem.src = fallback;
+                modalImagem.alt = 'Imagem indisponível';
+            };
+        }
+
+        function abrirModalProduto(card) {
+            const img = card.querySelector('.produto-imagem');
+            const titulo = card.querySelector('.produto-info h3');
+            const descricao = card.querySelector('.descricao');
+            const precoOriginal = card.querySelector('.preco-original');
+            const precoAtual = card.querySelector('.preco-atual');
+            const link = card.querySelector('.btn-comprar');
+            let gallery = [];
+
+            try {
+                gallery = card.dataset.gallery ? JSON.parse(card.dataset.gallery) : [];
+            } catch (error) {
+                gallery = [];
+            }
+
+            const safeGallery = (gallery || []).filter((src) => !!src && src.trim() !== '');
+            modalImages = safeGallery.length > 0 ? safeGallery : (img && img.src ? [img.src] : []);
+            modalCurrentIndex = 0;
+
+            produtoAtual = {
+                nome: titulo ? titulo.textContent : 'Produto',
+                preco: precoAtual ? precoAtual.textContent : 'R$ 0,00',
+                imagem: img ? img.src : ''
+            };
+
+            modalCategoria.textContent = categoriaLabels[card.dataset.categoria] || 'Produto';
+            modalNome.textContent = produtoAtual.nome;
+            modalDescricao.textContent = descricao ? descricao.textContent : 'Descrição do produto';
+            modalOriginal.textContent = precoOriginal ? precoOriginal.textContent : '';
+            modalOriginal.style.display = precoOriginal ? 'block' : 'none';
+            modalPreco.textContent = produtoAtual.preco;
+            modalLink.href = 'formadepagamento_loja.html';
+            modalLink.target = '_blank';
+            modalLink.rel = 'noopener noreferrer';
+            modalLink.textContent = 'Adicionar ao carrinho';
+
+            const quantidadeInput = document.getElementById('quantidadeProduto');
+            if (quantidadeInput) quantidadeInput.value = '1';
+
+            renderModalGallery();
+            modal.classList.add('active');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('modal-aberto');
+
+            const modalContent = modal.querySelector('.produto-modal-content');
+            if (modalContent) modalContent.scrollTop = 0;
+        }
+
+        function fecharModalProduto() {
+            modal.classList.remove('active');
+            modal.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('modal-aberto');
+        }
+
+        prevGalleryButton?.addEventListener('click', () => {
+            if (!modalImages.length) return;
+            modalCurrentIndex = (modalCurrentIndex - 1 + modalImages.length) % modalImages.length;
+            renderModalGallery();
+        });
+
+        nextGalleryButton?.addEventListener('click', () => {
+            if (!modalImages.length) return;
+            modalCurrentIndex = (modalCurrentIndex + 1) % modalImages.length;
+            renderModalGallery();
+        });
+
+        modalLink.addEventListener('click', (event) => {
+            event.preventDefault();
+
+            const quantidade = Number(document.getElementById('quantidadeProduto')?.value || 1);
+            adicionarAoCarrinho({
+                nome: produtoAtual.nome,
+                preco: produtoAtual.preco,
+                imagem: produtoAtual.imagem || '',
+                quantidade
+            });
+            renderizarCarrinho();
+            fecharModalProduto();
+        });
+
+        document.querySelectorAll('.btn-comprar').forEach((botao) => {
+            botao.textContent = 'Adicionar ao carrinho';
+        });
+
+        let carrinho = [];
+        try {
+            carrinho = JSON.parse(localStorage.getItem('carrinhoTrendelos')) || [];
+        } catch (_) {
+            carrinho = [];
+        }
+
+        const abrirCarrinho = () => {
+            window.carrinhoScrollPosition = window.scrollY;
+            document.body.style.position = 'fixed';
+            document.body.style.top = `-${window.carrinhoScrollPosition}px`;
+            document.body.style.left = '0';
+            document.body.style.right = '0';
+            document.body.style.width = '100%';
+            document.body.classList.add('cart-aberto');
+
+            document.getElementById('cartDrawer').classList.add('active');
+            document.getElementById('cartDrawer').setAttribute('aria-hidden', 'false');
+            document.getElementById('cartOverlay').classList.add('active');
+            document.getElementById('cartOverlay').setAttribute('aria-hidden', 'false');
+        };
+
+        const fecharCarrinho = () => {
+            document.getElementById('cartDrawer').classList.remove('active');
+            document.getElementById('cartDrawer').setAttribute('aria-hidden', 'true');
+            document.getElementById('cartOverlay').classList.remove('active');
+            document.getElementById('cartOverlay').setAttribute('aria-hidden', 'true');
+
+            document.body.classList.remove('cart-aberto');
+            document.body.style.position = '';
+            document.body.style.top = '';
+            document.body.style.left = '';
+            document.body.style.right = '';
+            document.body.style.width = '';
+
+            if (Number.isFinite(window.carrinhoScrollPosition)) {
+                window.scrollTo(0, window.carrinhoScrollPosition);
+            }
+        };
+
+        const converterPreco = (texto) => Number(
+            String(texto).replace(/[^0-9,]/g, '').replace(',', '.')
+        ) || 0;
+
+        const formatarPreco = (valor) => valor.toLocaleString('pt-BR', {
+            style: 'currency', currency: 'BRL'
+        });
+
+        function salvarCarrinho() {
+            localStorage.setItem('carrinhoTrendelos', JSON.stringify(carrinho));
+            renderizarCarrinho();
+        }
+
+        function adicionarAoCarrinho(produto) {
+            const itemExistente = carrinho.find((item) => item.nome === produto.nome);
+            if (itemExistente) {
+                itemExistente.quantidade += Number(produto.quantidade || 1);
+            } else {
+                carrinho.push({
+                    nome: produto.nome,
+                    preco: produto.preco,
+                    imagem: produto.imagem || '',
+                    quantidade: Number(produto.quantidade || 1)
+                });
+            }
+            salvarCarrinho();
+        }
+
+        function alterarQuantidade(index, quantidade) {
+            if (!carrinho[index]) return;
+            carrinho[index].quantidade = Math.max(1, Math.min(10, quantidade));
+            salvarCarrinho();
+        }
+
+        function removerDoCarrinho(index) {
+            carrinho.splice(index, 1);
+            salvarCarrinho();
+        }
+
+        function renderizarCarrinho() {
+            const container = document.getElementById('cartItems');
+            const contador = document.getElementById('cartCount');
+            const totalElemento = document.getElementById('cartTotal');
+
+            const quantidadeTotal = carrinho.reduce((total, item) => total + item.quantidade, 0);
+            const valorTotal = carrinho.reduce((total, item) =>
+                total + converterPreco(item.preco) * item.quantidade, 0);
+
+            contador.textContent = quantidadeTotal;
+            totalElemento.textContent = formatarPreco(valorTotal);
+
+            if (!carrinho.length) {
+                container.innerHTML = '<p class="cart-empty">Seu carrinho está vazio.</p>';
+                return;
+            }
+
+            container.innerHTML = carrinho.map((item, index) => `
+                <article class="cart-item">
+                    <img src="${item.imagem || 'data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2280%22%3E%3Crect width=%2280%22 height=%2280%22 fill=%22%230f172a%22/%3E%3C/svg%3E'}" alt="${item.nome}">
+                    <div class="cart-item-info">
+                        <strong>${item.nome}</strong>
+                        <span>${formatarPreco(converterPreco(item.preco))}</span>
+                        <div class="cart-quantity">
+                            <button type="button" data-cart-action="menos" data-index="${index}" aria-label="Diminuir quantidade">−</button>
+                            <b>${item.quantidade}</b>
+                            <button type="button" data-cart-action="mais" data-index="${index}" aria-label="Aumentar quantidade">+</button>
+                        </div>
+                    </div>
+                    <button type="button" class="cart-remove" data-cart-action="remover" data-index="${index}" aria-label="Remover ${item.nome}">×</button>
+                </article>
+            `).join('');
+
+            container.querySelectorAll('[data-cart-action]').forEach((botao) => {
+                botao.addEventListener('click', () => {
+                    const index = Number(botao.dataset.index);
+                    const acao = botao.dataset.cartAction;
+                    if (acao === 'menos') alterarQuantidade(index, carrinho[index].quantidade - 1);
+                    if (acao === 'mais') alterarQuantidade(index, carrinho[index].quantidade + 1);
+                    if (acao === 'remover') removerDoCarrinho(index);
+                });
+            });
+        }
+
+        document.getElementById('abrirCarrinho').addEventListener('click', () => {
+            const link = document.createElement('a');
+            link.href = 'carrinho.html';
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+        });
+        document.querySelector('.cart-close')?.addEventListener('click', fecharCarrinho);
+        document.getElementById('cartOverlay').addEventListener('click', fecharCarrinho);
+
+        document.getElementById('comprarCarrinho').addEventListener('click', () => {
+            if (!carrinho.length) return;
+
+            const valorTotal = carrinho.reduce((total, item) =>
+                total + converterPreco(item.preco) * item.quantidade, 0);
+            const quantidadeTotal = carrinho.reduce((total, item) => total + item.quantidade, 0);
+
+            sessionStorage.setItem('carrinhoTrendelos', JSON.stringify(carrinho));
+            sessionStorage.setItem('produtoSelecionado', 'Compra da loja Trendelos');
+            sessionStorage.setItem('valorSelecionado', formatarPreco(valorTotal));
+            sessionStorage.setItem('quantidadeSelecionada', String(quantidadeTotal));
+
+            const parametros = new URLSearchParams({
+                produto: 'Compra da loja Trendelos',
+                valor: formatarPreco(valorTotal),
+                quantidade: String(quantidadeTotal),
+                imagem: carrinho[0].imagem || ''
+            });
+
+            const link = document.createElement('a');
+            link.href = `formadepagamento_loja.html?${parametros.toString()}`;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') fecharCarrinho();
+        });
+
+        document.addEventListener('wheel', (event) => {
+            if (!document.getElementById('cartDrawer')?.classList.contains('active')) return;
+            if (!event.target.closest('.cart-items')) event.preventDefault();
+        }, { passive: false });
+
+        document.addEventListener('touchmove', (event) => {
+            if (!document.getElementById('cartDrawer')?.classList.contains('active')) return;
+            if (!event.target.closest('.cart-items')) event.preventDefault();
+        }, { passive: false });
+
+        renderizarCarrinho();
+
+        document.querySelectorAll('.produto-card').forEach((card) => {
+            card.addEventListener('click', (event) => {
+                if (event.target.closest('.btn-comprar')) return;
+                abrirModalProduto(card);
+            });
+        });
+
+        document.querySelectorAll('.produto-card .btn-comprar').forEach((button) => {
+            button.addEventListener('click', (event) => {
+                const card = button.closest('.produto-card');
+                if (!card) return;
+
+                event.preventDefault();
+                const nome = card.querySelector('.produto-info h3')?.textContent.trim() || 'Produto Trendelos';
+                const preco = card.querySelector('.preco-atual')?.textContent.trim() || 'R$ 0,00';
+                const imagem = card.querySelector('.produto-imagem')?.getAttribute('src') || '';
+
+                adicionarAoCarrinho({ nome, preco, imagem, quantidade: 1 });
+                renderizarCarrinho();
+            });
+        });
+
+        const quantidadeInput = document.getElementById('quantidadeProduto');
+        document.getElementById('diminuirQuantidade')?.addEventListener('click', () => {
+            quantidadeInput.value = String(Math.max(1, Number(quantidadeInput.value) - 1));
+        });
+        document.getElementById('aumentarQuantidade')?.addEventListener('click', () => {
+            quantidadeInput.value = String(Math.min(10, Number(quantidadeInput.value) + 1));
+        });
+        document.querySelector('.modal-close')?.addEventListener('click', fecharModalProduto);
+
+        document.querySelector('.produto-modal')?.addEventListener('click', (event) => {
+            if (event.target === document.querySelector('.produto-modal')) fecharModalProduto();
+        });
+    </script>
+    <script src="page-transitions.js"></script>
+</body>
+</html>

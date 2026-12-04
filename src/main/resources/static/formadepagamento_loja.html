@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forma de pagamento</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .payment-page {
+            background:
+                radial-gradient(circle at 50% 8%, rgba(37, 99, 235, 0.20), transparent 25%),
+                linear-gradient(rgba(2, 8, 23, 0.96), rgba(2, 8, 23, 0.99)),
+                url('fundoinicial.jpg') center/cover fixed;
+        }
+
+        .payment-page .back-button {
+            position: fixed;
+            top: 104px;
+            left: 24px;
+            z-index: 30;
+        }
+
+        .payment-page .page-main {
+            min-height: 680px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 48px 20px;
+        }
+
+        .payment-layout {
+            width: min(980px, 100%);
+            display: grid;
+            grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+            gap: 20px;
+        }
+
+        .payment-box,
+        .order-summary {
+            border: 1px solid rgba(125, 211, 252, 0.18);
+            border-radius: 22px;
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.98), rgba(30, 64, 175, 0.30));
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.34);
+        }
+
+        .payment-box { padding: 32px; }
+        .order-summary { align-self: start; padding: 24px; position: sticky; top: 110px; }
+
+        .payment-box h1 { margin: 0 0 8px; font-size: clamp(2rem, 4vw, 2.8rem); }
+        .subtitle { margin: 0 0 24px; color: #cbd5e1; }
+
+        .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+        .field { display: flex; flex-direction: column; gap: 8px; }
+        .field.full { grid-column: 1 / -1; }
+
+        .field label { color: #dbeafe; font-weight: 800; }
+        .field input,
+        .field select {
+            width: 100%;
+            min-height: 48px;
+            border: 1px solid rgba(125, 211, 252, 0.22);
+            border-radius: 10px;
+            background: rgba(2, 8, 23, 0.72);
+            color: #ffffff;
+            padding: 12px 14px;
+            font: inherit;
+        }
+
+        .field input:read-only { color: #7dd3fc; font-weight: 800; }
+        .field select option { background: #0f172a; }
+
+        .payment-methods {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .payment-method {
+            min-height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            border: 1px solid rgba(125, 211, 252, 0.22);
+            border-radius: 10px;
+            background: rgba(15, 23, 42, 0.72);
+            color: #dbeafe;
+            cursor: pointer;
+            text-align: center;
+            font-weight: 800;
+        }
+
+        .payment-method:has(input:checked) {
+            border-color: #38bdf8;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.72), rgba(14, 165, 233, 0.42));
+            color: #ffffff;
+        }
+
+        .payment-method input { accent-color: #38bdf8; }
+
+        .payment-extra { grid-column: 1 / -1; }
+        .payment-extra.hidden { display: none; }
+
+        .pix-area,
+        .boleto-area {
+            padding: 18px;
+            border: 1px solid rgba(125, 211, 252, 0.18);
+            border-radius: 12px;
+            background: rgba(2, 8, 23, 0.38);
+        }
+
+        .pix-code,
+        .boleto-code {
+            padding: 12px;
+            border-radius: 8px;
+            background: rgba(37, 99, 235, 0.12);
+            color: #dbeafe;
+            overflow-wrap: anywhere;
+        }
+
+        .confirm-payment { grid-column: 1 / -1; width: 100%; min-height: 52px; margin-top: 4px; }
+
+        .order-summary h2 { margin: 0 0 18px; color: #ffffff; }
+        .summary-product {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(125, 211, 252, 0.12);
+        }
+        .summary-product .summary-image {
+            width: 78px;
+            height: 78px;
+            flex: 0 0 78px;
+            border: 1px solid rgba(125, 211, 252, 0.18);
+            border-radius: 12px;
+            object-fit: cover;
+            background: #e5e7eb;
+        }
+        .summary-product strong { display: block; color: #ffffff; line-height: 1.4; }
+        .summary-product span { display: block; margin-top: 6px; color: #94a3b8; }
+        .summary-row { display: flex; justify-content: space-between; gap: 12px; margin-top: 14px; color: #cbd5e1; }
+        .summary-row.total { margin-top: 18px; padding-top: 18px; border-top: 1px solid rgba(125, 211, 252, 0.12); color: #ffffff; font-weight: 800; }
+        .summary-row.total strong { color: #38bdf8; font-size: 1.35rem; }
+        #mensagemPagamento {
+            display: none !important;
+        }
+
+        @media (max-width: 850px) {
+            .payment-layout { grid-template-columns: 1fr; }
+            .order-summary { position: static; order: -1; }
+        }
+
+        @media (max-width: 600px) {
+            .payment-page .back-button { position: static; display: inline-flex; margin: 12px 14px 0; }
+            .payment-page .page-main { padding: 32px 14px; }
+            .payment-box { padding: 22px 16px; }
+            .form-grid { grid-template-columns: 1fr; }
+            .field.full,
+            .payment-methods,
+            .payment-extra,
+            .confirm-payment,
+            #mensagemPagamento { grid-column: 1; }
+            .payment-methods { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .payment-methods,
+        .payment-extra,
+        #mensagemPagamento,
+        .confirm-payment {
+            display: none !important;
+        }
+
+        .confirm-payment {
+            display: block !important;
+        }
+    </style>
+</head>
+<body class="payment-page">
+    <header class="topbar">
+        <div class="container nav">
+            <div class="logo">
+                <img src="logo/Logo.jpg.jpeg" alt="Trendelos" class="brand-logo" />
+                <span>Trendelos</span>
+            </div>
+
+            <div class="nav-actions">
+                <a href="telainicial.html" class="banner-button">Home</a>
+                <a href="planos.html" class="banner-button">Planos</a>
+                <a href="unidades.html" class="banner-button">Unidades</a>
+                <a href="videos.html" class="banner-button">Vídeos</a>
+                <a href="loja.html" class="banner-button">Loja</a>
+            </div>
+        </div>
+    </header>
+
+    <a href="#" class="back-button" aria-label="Voltar para a página anterior" onclick="if (window.history.length > 1) { window.history.back(); } else { window.location.href='loja.html'; } return false;">←</a>
+
+    <main class="page-main">
+        <div class="payment-layout">
+            <div class="payment-box">
+                <h1>Finalizar compra</h1>
+                <p class="subtitle" id="produtoSelecionadoTexto">Complete seus dados para concluir o pedido.</p>
+
+                <form class="form-grid" id="pagamentoLoja">
+                    <div class="field">
+                        <label for="nome">Nome completo</label>
+                        <input id="nome" type="text" placeholder="Digite seu nome" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="telefone">Telefone</label>
+                        <input id="telefone" type="tel" placeholder="(11) 99999-9999" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="email">E-mail</label>
+                        <input id="email" type="email" placeholder="seuemail@email.com" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="cep">CEP</label>
+                        <input id="cep" type="text" placeholder="00000-000" maxlength="9" required>
+                    </div>
+
+                    <div class="field full">
+                        <label for="endereco">Endereço de entrega</label>
+                        <input id="endereco" type="text" placeholder="Rua, número e complemento" required>
+                    </div>
+
+                    <div class="field full">
+                        <label>Forma de pagamento</label>
+                        <div class="payment-methods">
+                            <label class="payment-method"><input type="radio" name="forma" value="credito">Crédito</label>
+                            <label class="payment-method"><input type="radio" name="forma" value="debito">Débito</label>
+                            <label class="payment-method"><input type="radio" name="forma" value="pix">Pix</label>
+                            <label class="payment-method"><input type="radio" name="forma" value="boleto">Boleto</label>
+                        </div>
+                    </div>
+
+                    <div class="payment-extra hidden" id="areaCartao">
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="numeroCartao">Número do cartão</label>
+                                <input id="numeroCartao" type="text" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000">
+                            </div>
+                            <div class="field">
+                                <label for="nomeCartao">Nome impresso</label>
+                                <input id="nomeCartao" type="text" placeholder="Nome no cartão">
+                            </div>
+                            <div class="field">
+                                <label for="validade">Validade</label>
+                                <input id="validade" type="text" maxlength="5" placeholder="MM/AA">
+                            </div>
+                            <div class="field">
+                                <label for="cvv">CVV</label>
+                                <input id="cvv" type="text" inputmode="numeric" maxlength="4" placeholder="000">
+                            </div>
+                            <div class="field full" id="areaParcelasLoja">
+                                <label for="parcelas">Parcelamento</label>
+                                <select id="parcelas"><option value="1">À vista</option></select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="payment-extra hidden" id="areaPix">
+                        <div class="pix-area">
+                            <strong>Pagamento via Pix</strong>
+                            <p>Use o código abaixo para copiar e pagar no aplicativo do seu banco.</p>
+                            <p class="pix-code" id="codigoPix">00020126330014BR.GOV.BCB.PIX0114TRENDELOS-LOJA5204000053039865802BR5920TRENDLOS ACADEMIA6009SAO PAULO62070503***6304ABCD</p>
+                            <button type="button" class="btn-primary" onclick="copiarPix()">Copiar código Pix</button>
+                        </div>
+                    </div>
+
+                    <div class="payment-extra hidden" id="areaBoleto">
+                        <div class="boleto-area">
+                            <strong>Boleto bancário</strong>
+                            <p>O boleto pode ser pago em bancos, aplicativos e casas lotéricas.</p>
+                            <p class="boleto-code">00000.00000 00000.000000 00000.000000 0 00000000000000</p>
+                        </div>
+                    </div>
+
+                    <button class="btn-primary confirm-payment" type="submit">Ir para pagamento</button>
+                </form>
+            </div>
+
+            <aside class="order-summary">
+                <h2>Resumo do pedido</h2>
+                <div class="summary-product">
+                    <img id="resumoImagem" class="summary-image" src="" alt="Produto selecionado">
+                    <div>
+                        <strong id="resumoProduto">Produto Trendelos</strong>
+                        <span id="resumoQuantidade">Quantidade: 1</span>
+                    </div>
+                </div>
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <strong id="subtotal">R$ 0,00</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Entrega</span>
+                    <strong>Grátis</strong>
+                </div>
+                <div class="summary-row total">
+                    <span>Total</span>
+                    <strong id="total">R$ 0,00</strong>
+                </div>
+            </aside>
+        </div>
+    </main>
+    <script src="page-transitions.js"></script>
+    <script>
+        const parametrosCompra = new URLSearchParams(window.location.search);
+        const produto = parametrosCompra.get('produto') || sessionStorage.getItem('produtoSelecionado') || 'Produto Trendelos';
+        const valorTexto = parametrosCompra.get('valor') || sessionStorage.getItem('valorSelecionado') || 'R$ 0,00';
+        const quantidade = Number(parametrosCompra.get('quantidade') || sessionStorage.getItem('quantidadeSelecionada') || 1);
+        const imagem = parametrosCompra.get('imagem') || sessionStorage.getItem('produtoImagem') || '';
+
+        const moedaParaNumero = (texto) => Number(
+            texto.replace(/[^0-9,]/g, '').replace(',', '.')
+        );
+
+        const numeroParaMoeda = (numero) => numero.toLocaleString('pt-BR', {
+            style: 'currency',
+            currency: 'BRL'
+        });
+
+        // O valor recebido já é o TOTAL do carrinho (preço x quantidade de todos os itens).
+        const precoUnitario = moedaParaNumero(valorTexto);
+        const total = precoUnitario;
+
+        document.getElementById('produtoSelecionadoTexto').textContent = `Finalizando compra: ${produto}`;
+        document.getElementById('resumoProduto').textContent = produto;
+        document.getElementById('resumoQuantidade').textContent = `Quantidade: ${quantidade}`;
+        document.getElementById('subtotal').textContent = numeroParaMoeda(total);
+        document.getElementById('total').textContent = numeroParaMoeda(total);
+
+        const areaCartao = document.getElementById('areaCartao');
+        const areaPix = document.getElementById('areaPix');
+        const areaBoleto = document.getElementById('areaBoleto');
+        const areaParcelas = document.getElementById('areaParcelasLoja');
+
+        document.querySelectorAll('input[name="forma"]').forEach((radio) => {
+            radio.addEventListener('change', () => {
+                const forma = document.querySelector('input[name="forma"]:checked')?.value;
+                areaCartao.classList.toggle('hidden', forma !== 'credito' && forma !== 'debito');
+                areaPix.classList.toggle('hidden', forma !== 'pix');
+                areaBoleto.classList.toggle('hidden', forma !== 'boleto');
+                areaParcelas.classList.toggle('hidden', forma !== 'credito');
+
+                if (forma === 'credito') {
+                    const seletor = document.getElementById('parcelas');
+                    seletor.innerHTML = '';
+                    for (let numero = 1; numero <= 3; numero++) {
+                        const option = document.createElement('option');
+                        option.value = numero;
+                        option.textContent = numero === 1
+                            ? `À vista — ${numeroParaMoeda(total)}`
+                            : `${numero}x de ${numeroParaMoeda(total / numero)} sem juros`;
+                        seletor.appendChild(option);
+                    }
+                }
+
+                document.getElementById('mensagemPagamento').textContent = '';
+            });
+        });
+
+        function copiarPix() {
+            const codigo = document.getElementById('codigoPix').textContent;
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(codigo).then(() => alert('Código Pix copiado!'));
+            } else {
+                alert(codigo);
+            }
+        }
+
+        document.getElementById('pagamentoLoja').addEventListener('submit', (event) => {
+            event.preventDefault();
+            sessionStorage.setItem('dadosEntregaLoja', JSON.stringify({
+                nome: document.getElementById('nome').value,
+                telefone: document.getElementById('telefone').value,
+                email: document.getElementById('email').value,
+                cep: document.getElementById('cep').value,
+                endereco: document.getElementById('endereco').value
+            }));
+
+            const parametros = new URLSearchParams({
+                produto,
+                valor: valorTexto,
+                quantidade: String(quantidade),
+                imagem
+            });
+            const novaJanela = window.open(
+                `pagamentoloja.html?${parametros.toString()}`,
+                '_blank'
+            );
+
+            if (novaJanela) {
+                novaJanela.opener = null;
+                novaJanela.focus();
+            } else {
+                alert('Permita pop-ups para abrir a forma de pagamento em outra aba.');
+            }
+        });
+
+        const cep = document.getElementById('cep');
+        cep.addEventListener('input', () => {
+            let valorCep = cep.value.replace(/\D/g, '').slice(0, 8);
+            if (valorCep.length > 5) valorCep = `${valorCep.slice(0, 5)}-${valorCep.slice(5)}`;
+            cep.value = valorCep;
+        });
+
+        const numeroCartao = document.getElementById('numeroCartao');
+        numeroCartao.addEventListener('input', () => {
+            numeroCartao.value = numeroCartao.value.replace(/\D/g, '').slice(0, 16).replace(/(.{4})/g, '$1 ').trim();
+        });
+
+        const validade = document.getElementById('validade');
+        validade.addEventListener('input', () => {
+            let texto = validade.value.replace(/\D/g, '').slice(0, 4);
+            if (texto.length > 2) texto = `${texto.slice(0, 2)}/${texto.slice(2)}`;
+            validade.value = texto;
+        });
+
+        if (imagem) {
+            document.getElementById('resumoImagem').src = imagem;
+        } else {
+            document.getElementById('resumoImagem').style.display = 'none';
+        }
+
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        window.scrollTo(0, 0);
+        window.addEventListener('load', () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }));
+    </script>
+</body>
+</html>
